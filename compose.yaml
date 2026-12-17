@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: bipbip
+      POSTGRES_PASSWORD: local-demo
+    ports: ["127.0.0.1:55439:5432"]
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bipbip"]
+      interval: 2s
+      retries: 30
+volumes:
+  data:

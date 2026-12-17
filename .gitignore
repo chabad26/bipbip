@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+.env*
+*.tsbuildinfo
+.gradle/
+build/
+local.properties
+web/public/maplibre-gl-*.mjs

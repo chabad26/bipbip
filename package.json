@@ -1,0 +1,35 @@
+{
+  "name": "bipbip",
+  "private": true,
+  "scripts": {
+    "postinstall": "node -e \"for(const part of ['worker','shared']){const f='maplibre-gl-'+part+'.mjs';require('fs').copyFileSync('node_modules/maplibre-gl/dist/'+f,'web/public/'+f)}\"",
+    "test": "node smoke.mjs",
+    "moderate": "node api/moderate.mjs",
+    "db": "docker start bipbip-demo || docker run -d --name bipbip-demo -p 127.0.0.1:55439:5432 -e POSTGRES_PASSWORD=local-demo -e POSTGRES_DB=bipbip -v bipbip_data:/var/lib/postgresql/data postgis/postgis:17-3.5",
+    "dev": "concurrently -k \"npm run api\" \"next dev web -p 3110\"",
+    "api": "tsc -p api && node api/dist/main.js",
+    "build": "tsc -p api && next build web",
+    "start": "concurrently -k \"node api/dist/main.js\" \"next start web -p 3110\""
+  },
+  "dependencies": {
+    "@nestjs/common": "latest",
+    "@nestjs/core": "latest",
+    "@nestjs/platform-express": "latest",
+    "lucide-react": "latest",
+    "maplibre-gl": "latest",
+    "next": "latest",
+    "pg": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "reflect-metadata": "latest",
+    "rxjs": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/pg": "latest",
+    "@types/react": "latest",
+    "concurrently": "latest",
+    "playwright": "latest",
+    "typescript": "^5.9.3"
+  }
+}
